@@ -1,0 +1,880 @@
+
+/* ==========================================
+   MANSI & RONAK — LUXURY WEDDING INVITATION
+   MOBILE FIRST / PHONE FORMAT
+========================================== */
+
+:root {
+  --pink: #f9e5e8;
+  --dark-pink: #a95e72;
+  --rose: #c47d8c;
+  --gold: #bd9865;
+  --text: #754c50;
+  --ivory: #fffaf6;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: 0;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-height: 100%;
+  background: #ead8dc;
+  color: var(--text);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* ==========================================
+   TOP BAR
+========================================== */
+
+.topbar {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 430px);
+  padding: 20px 25px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #9e7775;
+}
+
+/* ==========================================
+   INVITATION PAGES
+========================================== */
+
+.page {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100svh;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 85px 25px 65px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  overflow: hidden;
+
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+
+  background:
+    linear-gradient(
+      rgba(255, 250, 248, 0.20),
+      rgba(255, 250, 248, 0.20)
+    ),
+    url("images/backdrop.jpeg") center / cover no-repeat,
+    radial-gradient(circle, #fffdfb, #fce8e8);
+}
+
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 1px solid #d6b58c;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.page::after {
+  content: "✧";
+  position: absolute;
+  top: 25px;
+  color: var(--gold);
+  font-size: 23px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.page > * {
+  position: relative;
+  z-index: 2;
+}
+
+.cover {
+  min-height: 100svh;
+}
+
+/* Desktop: invitation stays phone-sized */
+
+@media (min-width: 600px) {
+  .page {
+    min-height: 765px;
+    box-shadow: 0 0 30px rgba(0,0,0,.10);
+  }
+
+  body {
+    background: #ead8dc;
+  }
+}
+
+/* ==========================================
+   TYPOGRAPHY
+========================================== */
+
+.ornament {
+  color: #b58b50;
+  font-size: 20px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.eyebrow {
+  font-family: 'Playfair Display', serif;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  margin: 12px 0;
+  color: #aa8582;
+}
+
+.script-title,
+.script-name {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+  color: var(--dark-pink);
+}
+
+.script-title {
+  font-size: clamp(48px, 13vw, 72px);
+  line-height: 1.1;
+}
+
+.couple {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 9vw, 43px);
+  font-weight: 500;
+  margin: 15px 0;
+  color: #85515b;
+  animation: nameReveal 1.6s ease both;
+}
+
+.couple span {
+  color: var(--gold);
+  font-family: 'Great Vibes', cursive;
+}
+
+.date {
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-top: 12px;
+}
+
+.small-text {
+  font-style: italic;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.gold-line {
+  color: var(--gold);
+  letter-spacing: 7px;
+  font-size: 20px;
+  margin: 15px 0;
+}
+
+.section-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 7vw, 34px);
+  font-weight: 500;
+  margin: 10px 0;
+  color: #87515c;
+}
+
+.section-number {
+  position: absolute;
+  top: 32px;
+  right: 35px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #c39a72;
+}
+
+.body-text {
+  font-size: 17px;
+  line-height: 1.5;
+  max-width: 100%;
+  margin: 8px auto;
+}
+
+.script-name {
+  font-size: clamp(50px, 12vw, 68px);
+  margin: 5px 0;
+}
+
+.and {
+  color: var(--gold);
+  letter-spacing: 5px;
+  margin: 8px;
+  font-size: 12px;
+}
+
+/* ==========================================
+   FAMILY PAGE
+========================================== */
+
+.family-box {
+  border-top: 1px solid #d6b58c;
+  border-bottom: 1px solid #d6b58c;
+  padding: 15px 8px;
+  width: 100%;
+  margin: 12px 0;
+  font-size: 18px;
+}
+
+/* ==========================================
+   EVENT PAGES
+========================================== */
+
+.event-title {
+  font-size: clamp(43px, 11vw, 62px);
+  margin: 8px 0;
+}
+
+.subtitle {
+  font-size: 19px;
+  font-style: italic;
+}
+
+.event-date {
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-top: 8px;
+}
+
+.date-big {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 11vw, 54px);
+  font-weight: 500;
+  margin-top: 5px;
+  color: #8c5960;
+}
+
+.date-big span {
+  font-family: 'Great Vibes', cursive;
+  color: #b88777;
+}
+
+.year {
+  letter-spacing: 6px;
+  font-size: 14px;
+}
+
+.event-details {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.time {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.final-couple {
+  font-size: clamp(32px, 9vw, 44px);
+}
+
+.closing {
+  margin-top: 18px;
+}
+
+.closing .script-title {
+  font-size: 43px;
+}
+
+.closing p:not(.script-title) {
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 8px;
+}
+
+.closing h2 {
+  color: #bd8c7e;
+  margin-top: 8px;
+}
+
+/* ==========================================
+   FUNCTION IMAGES
+========================================== */
+
+.invitation-graphic {
+  display: block;
+  width: 85%;
+  max-width: 310px;
+  max-height: 24svh;
+  height: auto;
+  object-fit: contain;
+  margin: 8px auto;
+  animation: graphicReveal 1.2s ease both;
+}
+
+.cover-art {
+  max-height: 25svh;
+}
+
+.function-art {
+  width: min(75%, 300px);
+  max-height: 230px;
+  object-fit: contain;
+  margin: 12px auto;
+  display: block;
+  filter: drop-shadow(0 8px 12px #c58b8b33);
+}
+
+/* ==========================================
+   FLOWERS & DECORATION
+========================================== */
+
+.floral-corner {
+  position: absolute;
+  top: 55px;
+  left: 25px;
+  font-size: 45px;
+  color: #d5a3a3;
+  opacity: .55;
+  animation: flowerRotate 12s linear infinite;
+}
+
+.flower {
+  position: absolute;
+  color: #d4a0a7;
+  opacity: .45;
+  animation: flowerFloat 5s ease-in-out infinite;
+  z-index: 0 !important;
+}
+
+.flower-one {
+  top: 15%;
+  left: 8%;
+  font-size: 65px;
+}
+
+.flower-two {
+  right: 8%;
+  bottom: 18%;
+  font-size: 75px;
+}
+
+/* ==========================================
+   COVER & SCROLL INDICATOR
+========================================== */
+
+.scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #a77b7b;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 30px;
+  background: #c49b77;
+  margin: 10px auto 0;
+  animation: scrollMove 1.5s infinite;
+}
+
+/* ==========================================
+   FALLING PETALS
+========================================== */
+
+.petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  width: 12px;
+  height: 17px;
+  background: #eab6c1;
+  border-radius: 80% 0 80% 0;
+  opacity: .6;
+  animation: fall linear infinite;
+}
+
+/* ==========================================
+   REVEAL ANIMATIONS
+========================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.invitation-open .reveal {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateY(0) !important;
+}
+
+/* ==========================================
+   ENVELOPE INTRO
+========================================== */
+
+.envelope-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle, #fff9f7, #f4d5dc);
+  transition: opacity 1.2s ease, visibility 1.2s ease;
+  overflow: hidden;
+}
+
+.envelope-screen::before {
+  content: "✿";
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  font-size: 100px;
+  color: #d99aaa;
+  opacity: .35;
+}
+
+.envelope-screen::after {
+  content: "❀";
+  position: absolute;
+  bottom: 5%;
+  right: 8%;
+  font-size: 120px;
+  color: #d99aaa;
+  opacity: .35;
+}
+
+.envelope-screen.opened {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.envelope-content {
+  width: 100%;
+  padding: 25px;
+  text-align: center;
+}
+
+.envelope-top {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #98616d;
+  margin-bottom: 40px;
+}
+
+.envelope {
+  position: relative;
+  width: min(340px, 85vw);
+  height: 210px;
+  margin: auto;
+  cursor: pointer;
+  perspective: 1000px;
+  filter: drop-shadow(0 15px 20px #9b536333);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #e9b5bd;
+  border: 2px solid #c99a75;
+  border-radius: 5px;
+}
+
+.envelope-letter {
+  position: absolute;
+  width: 88%;
+  height: 88%;
+  left: 6%;
+  top: 5%;
+  background: #fffaf6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #99586b;
+  transition: transform 1.2s ease;
+  z-index: 2;
+}
+
+.envelope-letter span {
+  font-family: 'Great Vibes', cursive;
+  font-size: 30px;
+}
+
+.envelope-letter h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  margin: 8px;
+}
+
+.envelope-letter p {
+  letter-spacing: 2px;
+  font-size: 11px;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: #f1c5ca;
+  clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+  z-index: 3;
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: #d997a7;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top;
+  transition: transform 1s ease;
+  z-index: 5;
+}
+
+.wax-seal {
+  position: absolute;
+  z-index: 6;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #d6a34f, #a76a30);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 3px 12px #8b4d3644;
+  transition: opacity .4s ease, transform .4s ease;
+}
+
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope.open .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.8);
+}
+
+.envelope.open .envelope-letter {
+  transform: translateY(-125px);
+  transition-delay: .5s;
+}
+
+.envelope-title {
+  font-family: 'Great Vibes', cursive;
+  color: #a65d72;
+  font-size: 38px;
+  font-weight: 400;
+  margin-top: 60px;
+}
+
+.envelope-hint {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #98616d;
+  margin-top: 20px;
+  animation: hintPulse 1.8s infinite;
+}
+
+.tap-heart {
+  color: #c47d8c;
+  font-size: 28px;
+  margin-top: 10px;
+  animation: hintPulse 1.8s infinite;
+}
+
+/* ==========================================
+   MUSIC BUTTON
+========================================== */
+
+.music-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: max(15px, calc((100vw - 430px) / 2 + 15px));
+  z-index: 2000;
+  border: 1px solid #c49a75;
+  border-radius: 30px;
+  background: #fff7f2;
+  color: #92586a;
+  padding: 11px 17px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px #89505b22;
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .5s ease, visibility .5s ease;
+}
+
+body.invitation-open .music-toggle {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  background: #f8e6e5;
+  text-align: center;
+  padding: 22px 12px;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* ==========================================
+   KEYFRAME ANIMATIONS
+========================================== */
+
+@keyframes fall {
+  to {
+    transform: translate(100px, 110vh) rotate(500deg);
+  }
+}
+
+@keyframes glow {
+  from { filter: drop-shadow(0 0 2px #d4aa70); }
+  to { filter: drop-shadow(0 0 14px #d9ad70); }
+}
+
+@keyframes nameReveal {
+  from {
+    opacity: 0;
+    letter-spacing: 10px;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: normal;
+  }
+}
+
+@keyframes scrollMove {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: .4;
+  }
+  50% {
+    transform: translateY(12px);
+    opacity: 1;
+  }
+}
+
+@keyframes flowerRotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes flowerFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-20px) rotate(15deg);
+  }
+}
+
+@keyframes graphicReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hintPulse {
+  50% {
+    opacity: .45;
+    transform: scale(1.08);
+  }
+}
+
+/* ==========================================
+   SMALL PHONE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 380px) {
+  .page {
+    padding: 75px 19px 60px;
+  }
+
+  .page::before {
+    inset: 10px;
+  }
+
+  .invitation-graphic {
+    max-height: 20svh;
+  }
+
+  .cover-art {
+    max-height: 22svh;
+  }
+
+  .body-text {
+    font-size: 15px;
+  }
+
+  .family-box {
+    font-size: 16px;
+    padding: 12px 5px;
+  }
+
+  .event-details {
+    font-size: 14px;
+  }
+
+  .event-title {
+    font-size: 43px;
+  }
+
+  .date-big {
+    font-size: 40px;
+  }
+
+  .topbar {
+    font-size: 7px;
+    padding: 15px 20px;
+  }
+
+  .envelope {
+    height: 185px;
+  }
+
+  .envelope-title {
+    font-size: 33px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================
+   FINAL IMAGE BACKGROUND + TEXT OVERLAY
+========================================== */
+
+/* All pages */
+.page {
+  position: relative;
+  isolation: isolate;
+  background-image: url("images/backdrop.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Individual page backgrounds */
+.cover {
+  background-image: url("images/INTRO.jpeg") !important;
+}
+
+.event-one {
+  background-image: url("images/mata.jpeg") !important;
+}
+
+.event-two {
+  background-image: url("images/ring.jpeg") !important;
+}
+
+.event-three {
+  background-image: url("images/wed.jpeg") !important;
+}
+
+.reception {
+  background-image: url("images/reception.jpeg") !important;
+}
+
+/* Image dark/light overlay */
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 246, 244, 0.38);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Gold border above overlay */
+.page::before {
+  z-index: 4;
+}
+
+/* All text and content above image */
+.page > * {
+  position: relative;
+  z-index: 5;
+}
+
+/* Do not show event images separately */
+.event .invitation-graphic,
+.event .function-art {
+  display: none !important;
+}
+
+/* Keep text readable */
+.page h1,
+.page h2,
+.page h3,
+.page p,
+.page .event-details {
+  text-shadow: 0 1px 8px rgba(255,255,255,0.35);
+}
