@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/mata-reception", "destination": "/mata-reception.html" }
+  ]
+}
